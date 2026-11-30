@@ -24,6 +24,7 @@ We hebben twee datasets gekozen dat mogelijk met elkaar kunnen vergelijken.
 
 1. Global Coffee Health Dataset
 Deze dataset bevat gegevens van 10.000 mensen tussen 18 en 80 jaar uit verschillende landen. De gegevens gaan over hun koffieconsumptie, hun slaapkwaliteit en hun gezondheid.
+
 Gegevens:
 • Algemeen:
   o Leeftijd (jaar)
@@ -46,16 +47,13 @@ Gegevens:
   o Alcoholconsumptie (0 = nee; 1 = ja)
 
 2. Caffeine Intake and Stress Levels in Young Adults
-Deze dataset bevat gegevens van 100 jongeren over hoeveel cafeïne ze per dag
-binnenkrijgen en hoeveel stress ze ervaren.
+Deze dataset bevat gegevens van 100 jongeren over hoeveel cafeïne ze per dag binnenkrijgen en hoeveel stress ze ervaren.
+
 Gegevens:
 • Cafeïne inname (mg)
 • Stressniveau (1-10: 1 = geen stress; 10 = veel stress)
-We willen onderzoeken of we deze gegevens goed kunnen vergelijken met de gegevens
-over de dagelijkse cafeïne-inname en het stressniveau uit de eerste dataset. In de
-eerste dataset is het stressniveau alleen in categorieën weergegeven, waardoor we niet
-goed kunnen afleiden hoeveel stress iemand precies ervaart. Met de tweede dataset
-kunnen we nauwkeuriger bekijken om hoeveel stress het gaat.
+
+We willen onderzoeken of we deze gegevens goed kunnen vergelijken met de gegevens over de dagelijkse cafeïne-inname en het stressniveau uit de eerste dataset. In de eerste dataset is het stressniveau alleen in categorieën weergegeven, waardoor we niet goed kunnen afleiden hoeveel stress iemand precies ervaart. Met de tweede dataset kunnen we nauwkeuriger bekijken om hoeveel stress het gaat.
 
 ## Onderzoeksvraag
 Wat voor invloed heeft koffie drinken op stress?
@@ -63,41 +61,28 @@ Wat voor invloed heeft koffie drinken op stress?
 ### Vervolgvragen
 • Hebben mensen die veel koffie drinken ook meer last van stress?
 • Slapen mensen korter of slechter naarmate ze meer koffie drinken?
-• Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt
-het stressniveau duidelijke toe?)
-• Verschilt de cafeïne-inname tussen landen, en hangt dat samen met het
-stressniveau in die landen?
-• Welke beroepsgroepen krijgen de meeste cafeïne binnen, en hebben die ook het
-hoogste stressniveau?
+• Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt het stressniveau duidelijke toe?)
+• Verschilt de cafeïne-inname tussen landen, en hangt dat samen met het stressniveau in die landen?
+• Welke beroepsgroepen krijgen de meeste cafeïne binnen, en hebben die ook het hoogste stressniveau?
 • Is het verband tussen cafeïne en stress in alle beroepen even sterk?
 
 ## Work pipeline
 • Hebben mensen die veel cafeïne drinken ook meer last van stress?
-Een boxplot met de x-as stressniveau (low/medium/high) en y-as cafeïne inname
-(dataset 1) en een scatterplot met x-as cafeïne inname, y-as stressniveau en een
-trendlijn (dataset 2).
+  - Een boxplot met de x-as stressniveau (low/medium/high) en y-as cafeïne inname (dataset 1) 
+  - Een scatterplot met x-as cafeïne inname, y-as stressniveau en een trendlijn (dataset 2).
 • Slapen mensen korter of slechter naarmate ze meer koffie drinken?
-Een scatterplot van x-as cafeïne inname en y-as slaapuren (dataset 1) en
-100%-gestapelde staafgrafieken met x-as cafeine inname en verhouding van
-categorieën van de slaapkwaliteit (poor/fair/good/excellent).
-• Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt
-het stressniveau duidelijke toe?)
-Een scatterplot met een vloeiende trendlijn (een knik in de lijn wijst op een
-drempel) met x-as cafeine inname en y-as stressniveau.
-• Verschilt de cafeïne-inname tussen landen, en hangt dat samen met het
-stressniveau in die landen?
-Een staafdiagram van x-as landen en y-as cafeine inname, een staafdiagram van
-x-as landen en y-as stressniveau en een 100%-gestapelde staafgrafieken met x-
-as landen en y-as verhouding van categorieën van stressniveau
-(low/medium/high).
-• Welke beroepsgroepen krijgen de meeste cafeïne binnen, en hebben die ook het
-hoogste stressniveau?
-Een staafdiagram van gemiddelde cafeïne inname per beroep met x-as beroepen
-en y-as cafeïne inname en een staafdiagram van x-as beroepen en y-as
-stressniveau.
+  - Een scatterplot van x-as cafeïne inname en y-as slaapuren (dataset 1)
+  - Een 100%-gestapelde staafgrafieken met x-as cafeine inname en verhouding van categorieën van de slaapkwaliteit (poor/fair/good/excellent).
+• Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt het stressniveau duidelijke toe?)
+  - Een scatterplot met een vloeiende trendlijn (een knik in de lijn wijst op een drempel) met x-as cafeine inname en y-as stressniveau.
+• Verschilt de cafeïne-inname tussen landen, en hangt dat samen met het stressniveau in die landen?
+  - Een staafdiagram van x-as landen en y-as cafeine inname, een staafdiagram van x-as landen en y-as stressniveau 
+  - Een 100%-gestapelde staafgrafieken met x-as landen en y-as verhouding van categorieën van stressniveau (low/medium/high).
+• Welke beroepsgroepen krijgen de meeste cafeïne binnen, en hebben die ook het hoogste stressniveau?
+  - Een staafdiagram van gemiddelde cafeïne inname per beroep met x-as beroepen en y-as cafeïne inname 
+  - Een staafdiagram van x-as beroepen en y-as stressniveau.
 • Is het verband tussen cafeïne en stress in alle beroepen even sterk?
-Een staafdiagram van de cafeïne inname en stress per beroep met x-as
-beroepen en y-as correlatie tussen cafeïne en stress (-1, 0 of 1).
+  - Een staafdiagram van de cafeïne inname en stress per beroep met x-as beroepen en y-as correlatie tussen cafeïne en stress (-1, 0 of 1).
 
 ## Gebruikte data
 Global Coffee Health Dataset. (2025, August 22). https://www.kaggle.com/datasets/uom190346a/global-coffee-health-dataset
@@ -123,3 +108,47 @@ R-Shiny
 Volgende deadline is om de EDA te maken en in te leveren. EDA (Exploratory Data Analysis) is nodig om inzicht te krijgen zodat er een passende strategie kunt bepalen voor de eigenlijke analyse. Dit doen we door middel van het verkrijgen van eenvoudige visulaisaties. Hier kunnen we ook letten op de datakwaliteit --> observaties en zoeken naar uitschieters. 
 
 ### Acties
+Bron: https://mkempenaar.github.io/gene_expression_analysis/EDA.html#EDA_part2
+
+De data's inlezen:
+```{r, eval=FALSE}
+# read datas
+data1 <- read.csv('synthetic_coffee_health_10000.csv', header=TRUE)
+data2 <- read.csv('Caffeine_vs_Stress_Data (1).csv', header=TRUE)
+head(data1, 5) #eerste 5 regels aantonen
+head(data2, 5) #eerste 5 regels aantonen
+```
+
+De inhoud van de data's aantonen:
+```{r, eval=FALSE}
+dim(str(data1))
+dim(str(data2))
+```
+Resultaat:
+```{bash, eval=FALSE}
+'data.frame':	10000 obs. of  16 variables:
+ $ ID                     : int  1 2 3 4 5 6 7 8 9 10 ...
+ $ Age                    : int  40 33 42 53 32 32 53 44 29 41 ...
+ $ Gender                 : chr  "Male" "Male" "Male" "Male" ...
+ $ Country                : chr  "Germany" "Germany" "Brazil" "Germany" ...
+ $ Coffee_Intake          : num  3.5 1 5.3 2.6 3.1 3.4 2.7 4.5 1.7 4 ...
+ $ Caffeine_mg            : num  328.1 94.1 503.7 249.2 298 ...
+ $ Sleep_Hours            : num  7.5 6.2 5.9 7.3 5.3 6.4 7.8 5.5 7.1 6.4 ...
+ $ Sleep_Quality          : chr  "Good" "Good" "Fair" "Good" ...
+ $ BMI                    : num  24.9 20 22.7 24.7 24.1 27 24.3 15.8 21.7 30.4 ...
+ $ Heart_Rate             : int  78 67 59 71 76 82 58 62 60 69 ...
+ $ Stress_Level           : chr  "Low" "Low" "Medium" "Low" ...
+ $ Physical_Activity_Hours: num  14.5 11 11.2 6.6 8.5 8.8 1 0.7 2.2 11.9 ...
+ $ Health_Issues          : chr  "None" "None" "Mild" "Mild" ...
+ $ Occupation             : chr  "Other" "Service" "Office" "Other" ...
+ $ Smoking                : int  0 0 0 0 0 0 1 1 1 0 ...
+ $ Alcohol_Consumption    : int  0 0 0 0 1 0 0 1 1 0 ...
+NULL
+'data.frame':	100 obs. of  2 variables:
+ $ Caffeine_Intake_mg: num  66.8 146.3 152.6 115.8 167.1 ...
+ $ Stress_Level      : num  4.71 5.28 5.18 4.67 4.4 4.71 4.8 4.92 5.52 6.65 ...
+NULL
+```
+
+Met deze twee datasets kunnen we `data1` gebruiken als "main data" en `data2` gaan we gebruiken als koppeling voor het bepalen van het specifieke stress niveau, want `stress_level` van `data1` is niet sterk verwijzen naar het niveau. We gaan de `Caffeine_Intake_mg` van `data2` koppelen met `Caffeine_mg` van `data1` omdat ze mogelijk hetzelfde waarden hebben. 
+
