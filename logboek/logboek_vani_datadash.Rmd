@@ -19,6 +19,10 @@ Methoden:
 
 ## Gebruikte data
 
+Global Coffee Health Dataset. (2025, August 22). https://www.kaggle.com/datasets/uom190346a/global-coffee-health-dataset
+
+figshare. (2025, June 10). Correlation Study: Caffeine intake and stress levels in young adults. Figshare. https://figshare.com/articles/dataset/Correlation_Study_Caffeine_Intake_and_Stress_Levels_in_Young_Adults/29286662?file=55281155
+
 ## Gebruikte tools
 
 ```{r setup, include=FALSE}
