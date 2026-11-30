@@ -152,3 +152,37 @@ NULL
 
 Met deze twee datasets kunnen we `data1` gebruiken als "main data" en `data2` gaan we gebruiken als koppeling voor het bepalen van het specifieke stress niveau, want `stress_level` van `data1` is niet sterk verwijzen naar het niveau. We gaan de `Caffeine_Intake_mg` van `data2` koppelen met `Caffeine_mg` van `data1` omdat ze mogelijk hetzelfde waarden hebben. 
 
+We gaan even kijken hoeveel unieke gegevens er zijn van de twee caffeine gehalten van elke datasets. Het is nodig om te bepalen hoeveel gegevens we met de twee datasets makkelijk kunnen matchen.
+
+```{r, eval=FALSE}
+caffeine1 <- data1$Caffeine_mg
+caffeine2 <- data2$Caffeine_Intake_mg
+
+# per datasets
+length(unique(caffeine1))
+length(unique(caffeine2))
+
+# in beide datasets
+gedeeld <- intersect(caffeine1, caffeine2)
+length(gedeeld)
+
+# voor elke rij in data2, komt de waarde in data1 ook voor?
+match <- caffeine2 %in% caffeine1
+table(match)
+```
+
+Resultaat:
+```{bash, eval=FALSE}
+[1] 4277
+[1] 98
+[1] 86
+match
+FALSE  TRUE 
+   12    88 
+```
+
+Hier kunnen we waarnemen dat er in `data1` 4277 gegevens en in `data2` 98 gegevens dat anders van elkaar zijn. 
+In totaal maar 86 match zijn van hetzelfde gegevens in de twee datasets, en er zijn 88 gegevens van `data2` dat ook in `data1` voorkomt. Het verschil in 2 gegevens is logisch, want in `data2` heb je 2 gegevens dat mogelijk hetzelfde zijn (100-98=2).
+88 overeenkommende gegevens van 100 gegevens van `data2` is het nog redelijk genoeg. We gaan die datasets gebruiken.
+
+(vervolg een tabel met alle 88 gegevens met alle gegevens van dataset 1)
