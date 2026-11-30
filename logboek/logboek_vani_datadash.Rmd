@@ -1,0 +1,29 @@
+---
+title: "Data Dashboard - Vani"
+author: "Vani Rembet"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+# INTRODUCTIE
+
+# Onderzoek
+
+Methoden:
+
+## Onderzoeksvraag
+
+## Work pipeline
+  
+## Hypothese
+
+## Gebruikte data
+
+## Gebruikte tools
+
+```{r setup, include=FALSE}
+## Libraries
+
+```
+
+# LOGBOEK
