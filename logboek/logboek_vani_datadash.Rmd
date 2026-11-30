@@ -6,24 +6,106 @@ output: html_document
 ---
 
 # INTRODUCTIE
+Voor dit project gaan we van een zelfgekozen data set een Data Dashboard maken. Dit dashboard wordt gebruikt om inzicht te geven in de data door middel van figuren, tabellen en interactieve elementen.
+
+**Doelen**
+Tijdens dit project werken we aan:
+• Het verwerken van data, al dan niet gebruik makend van een relationele database
+• Het maken van goed doordachte visualisaties
+• Op een interactieve manier wetenschappelijke resultaten communiceren
+• Het maken van een hosting-plan voor het in productie nemen van het dashboard
+• Versie- en databeheer met Git en de FAIR-principes (Findable, Accessible, Interoperable en Reusable)
+
+**Visualisaties**
+Het kiezen van de juiste visualisaties voor het gekozen project is een belangrijk aspect van deze module. Denk hierbij kritisch na in overleg met de docent of een externe opdrachtgever. Waar mogelijk gebruik je interactieve visualisaties wanneer dit het begrip of inzicht kan verbeteren. Interactiviteit moet de gebruiker helpen om patronen en verbanden te ontdekken.
 
 # Onderzoek
+We hebben twee datasets gekozen dat mogelijk met elkaar kunnen vergelijken.
 
-Methoden:
+1. Global Coffee Health Dataset
+Deze dataset bevat gegevens van 10.000 mensen tussen 18 en 80 jaar uit verschillende landen. De gegevens gaan over hun koffieconsumptie, hun slaapkwaliteit en hun gezondheid.
+Gegevens:
+• Algemeen:
+  o Leeftijd (jaar)
+  o Geslacht (male/female/other)
+  o Land van herkomst
+  o Beroep
+• Gezondheid:
+  o Aantal kopjes koffie per dag (0-10 kopjes)
+  o Geschatte cafeïne-inname per dag (mg)
+  o Geschat aantal uur slaap per nacht (3-10 uren)
+  o Slaapkwaliteit op basis van het aantal uur slaap
+  (poor/fair/good/excellent)
+  o BMI (15-40)
+  o Hartslag (50-100 bpm)
+  o Stressniveau (low/medium/high)
+  o Tijd besteed aan lichamelijke activiteit per week (0-15 uren)
+  o Gezondheidsproblemen op basis van leeftijd, BMI en slaapkwaliteit
+  (none/mild/moderate/severe)
+  o Roken (0 = nee; 1 = ja)
+  o Alcoholconsumptie (0 = nee; 1 = ja)
+
+2. Caffeine Intake and Stress Levels in Young Adults
+Deze dataset bevat gegevens van 100 jongeren over hoeveel cafeïne ze per dag
+binnenkrijgen en hoeveel stress ze ervaren.
+Gegevens:
+• Cafeïne inname (mg)
+• Stressniveau (1-10: 1 = geen stress; 10 = veel stress)
+We willen onderzoeken of we deze gegevens goed kunnen vergelijken met de gegevens
+over de dagelijkse cafeïne-inname en het stressniveau uit de eerste dataset. In de
+eerste dataset is het stressniveau alleen in categorieën weergegeven, waardoor we niet
+goed kunnen afleiden hoeveel stress iemand precies ervaart. Met de tweede dataset
+kunnen we nauwkeuriger bekijken om hoeveel stress het gaat.
 
 ## Onderzoeksvraag
+Wat voor invloed heeft koffie drinken op stress?
+
+### Vervolgvragen
+• Hebben mensen die veel koffie drinken ook meer last van stress?
+• Slapen mensen korter of slechter naarmate ze meer koffie drinken?
+• Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt
+het stressniveau duidelijke toe?)
+• Verschilt de cafeïne-inname tussen landen, en hangt dat samen met het
+stressniveau in die landen?
+• Welke beroepsgroepen krijgen de meeste cafeïne binnen, en hebben die ook het
+hoogste stressniveau?
+• Is het verband tussen cafeïne en stress in alle beroepen even sterk?
 
 ## Work pipeline
-  
-## Hypothese
+• Hebben mensen die veel cafeïne drinken ook meer last van stress?
+Een boxplot met de x-as stressniveau (low/medium/high) en y-as cafeïne inname
+(dataset 1) en een scatterplot met x-as cafeïne inname, y-as stressniveau en een
+trendlijn (dataset 2).
+• Slapen mensen korter of slechter naarmate ze meer koffie drinken?
+Een scatterplot van x-as cafeïne inname en y-as slaapuren (dataset 1) en
+100%-gestapelde staafgrafieken met x-as cafeine inname en verhouding van
+categorieën van de slaapkwaliteit (poor/fair/good/excellent).
+• Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt
+het stressniveau duidelijke toe?)
+Een scatterplot met een vloeiende trendlijn (een knik in de lijn wijst op een
+drempel) met x-as cafeine inname en y-as stressniveau.
+• Verschilt de cafeïne-inname tussen landen, en hangt dat samen met het
+stressniveau in die landen?
+Een staafdiagram van x-as landen en y-as cafeine inname, een staafdiagram van
+x-as landen en y-as stressniveau en een 100%-gestapelde staafgrafieken met x-
+as landen en y-as verhouding van categorieën van stressniveau
+(low/medium/high).
+• Welke beroepsgroepen krijgen de meeste cafeïne binnen, en hebben die ook het
+hoogste stressniveau?
+Een staafdiagram van gemiddelde cafeïne inname per beroep met x-as beroepen
+en y-as cafeïne inname en een staafdiagram van x-as beroepen en y-as
+stressniveau.
+• Is het verband tussen cafeïne en stress in alle beroepen even sterk?
+Een staafdiagram van de cafeïne inname en stress per beroep met x-as
+beroepen en y-as correlatie tussen cafeïne en stress (-1, 0 of 1).
 
 ## Gebruikte data
-
 Global Coffee Health Dataset. (2025, August 22). https://www.kaggle.com/datasets/uom190346a/global-coffee-health-dataset
 
 figshare. (2025, June 10). Correlation Study: Caffeine intake and stress levels in young adults. Figshare. https://figshare.com/articles/dataset/Correlation_Study_Caffeine_Intake_and_Stress_Levels_in_Young_Adults/29286662?file=55281155
 
 ## Gebruikte tools
+R-Shiny
 
 ```{r setup, include=FALSE}
 ## Libraries
@@ -31,3 +113,13 @@ figshare. (2025, June 10). Correlation Study: Caffeine intake and stress levels 
 ```
 
 # LOGBOEK
+
+## 30-11-2026
+### Doel van de dag
+- Rauwe datasets downloaden --> in Github zetten
+- Met EDA beginnen
+
+### Motivatie
+Volgende deadline is om de EDA te maken en in te leveren. EDA (Exploratory Data Analysis) is nodig om inzicht te krijgen zodat er een passende strategie kunt bepalen voor de eigenlijke analyse. Dit doen we door middel van het verkrijgen van eenvoudige visulaisaties. Hier kunnen we ook letten op de datakwaliteit --> observaties en zoeken naar uitschieters. 
+
+### Acties
