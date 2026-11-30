@@ -50,7 +50,7 @@ Gegevens:
 Deze dataset bevat gegevens van 100 jongeren over hoeveel cafeïne ze per dag binnenkrijgen en hoeveel stress ze ervaren.
 
 Gegevens:
-• Cafeïne inname (mg)
+• Cafeïne-inname (mg)
 • Stressniveau (1-10: 1 = geen stress; 10 = veel stress)
 
 We willen onderzoeken of we deze gegevens goed kunnen vergelijken met de gegevens over de dagelijkse cafeïne-inname en het stressniveau uit de eerste dataset. In de eerste dataset is het stressniveau alleen in categorieën weergegeven, waardoor we niet goed kunnen afleiden hoeveel stress iemand precies ervaart. Met de tweede dataset kunnen we nauwkeuriger bekijken om hoeveel stress het gaat.
@@ -61,28 +61,28 @@ Wat voor invloed heeft koffie drinken op stress?
 ### Vervolgvragen
 • Hebben mensen die veel koffie drinken ook meer last van stress?
 • Slapen mensen korter of slechter naarmate ze meer koffie drinken?
-• Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt het stressniveau duidelijke toe?)
+• Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt het stressniveau duidelijk toe?)
 • Verschilt de cafeïne-inname tussen landen, en hangt dat samen met het stressniveau in die landen?
 • Welke beroepsgroepen krijgen de meeste cafeïne binnen, en hebben die ook het hoogste stressniveau?
 • Is het verband tussen cafeïne en stress in alle beroepen even sterk?
 
 ## Work pipeline
 • Hebben mensen die veel cafeïne drinken ook meer last van stress?
-  - Een boxplot met de x-as stressniveau (low/medium/high) en y-as cafeïne inname (dataset 1) 
-  - Een scatterplot met x-as cafeïne inname, y-as stressniveau en een trendlijn (dataset 2).
+  - Een boxplot met de x-as stressniveau (low/medium/high) en y-as cafeïne-inname (dataset 1) 
+  - Een scatterplot met x-as cafeïne-inname, y-as stressniveau en een trendlijn (dataset 2).
 • Slapen mensen korter of slechter naarmate ze meer koffie drinken?
-  - Een scatterplot van x-as cafeïne inname en y-as slaapuren (dataset 1)
-  - Een 100%-gestapelde staafgrafieken met x-as cafeine inname en verhouding van categorieën van de slaapkwaliteit (poor/fair/good/excellent).
-• Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt het stressniveau duidelijke toe?)
-  - Een scatterplot met een vloeiende trendlijn (een knik in de lijn wijst op een drempel) met x-as cafeine inname en y-as stressniveau.
+  - Een scatterplot met op de x-as cafeïne-inname en op de y-as slaapuren (dataset 1)
+  - Een 100%-gestapelde staafgrafiek met op de x-as cafeïne-inname en op de y-as de verhouding van categorieën van de slaapkwaliteit (poor/fair/good/excellent).
+• Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt het stressniveau duidelijk toe?)
+  - Een scatterplot met een vloeiende trendlijn (een knik in de lijn wijst op een drempel) met x-as cafeïne-inname en y-as stressniveau.
 • Verschilt de cafeïne-inname tussen landen, en hangt dat samen met het stressniveau in die landen?
-  - Een staafdiagram van x-as landen en y-as cafeine inname, een staafdiagram van x-as landen en y-as stressniveau 
-  - Een 100%-gestapelde staafgrafieken met x-as landen en y-as verhouding van categorieën van stressniveau (low/medium/high).
+  - Een staafdiagram met op de x-as landen en op de y-as cafeïne-inname, een staafdiagram met op de x-as landen en op de y-as stressniveau 
+  - Een 100%-gestapelde staafgrafiek met op de x-as landen en op de y-as verhouding van categorieën van stressniveau (low/medium/high).
 • Welke beroepsgroepen krijgen de meeste cafeïne binnen, en hebben die ook het hoogste stressniveau?
-  - Een staafdiagram van gemiddelde cafeïne inname per beroep met x-as beroepen en y-as cafeïne inname 
-  - Een staafdiagram van x-as beroepen en y-as stressniveau.
+  - Een staafdiagram van gemiddelde cafeïne-inname per beroep met x-as beroepen en y-as cafeïne-inname 
+  - Een staafdiagram met op de x-as beroepen en op de y-as stressniveau.
 • Is het verband tussen cafeïne en stress in alle beroepen even sterk?
-  - Een staafdiagram van de cafeïne inname en stress per beroep met x-as beroepen en y-as correlatie tussen cafeïne en stress (-1, 0 of 1).
+  - Een staafdiagram van de cafeïne-inname en stress per beroep met x-as beroepen en y-as correlatie tussen cafeïne en stress (-1, 0 of 1).
 
 ## Gebruikte data
 Global Coffee Health Dataset. (2025, August 22). https://www.kaggle.com/datasets/uom190346a/global-coffee-health-dataset
@@ -150,9 +150,9 @@ NULL
 NULL
 ```
 
-Met deze twee datasets kunnen we `data1` gebruiken als "main data" en `data2` gaan we gebruiken als koppeling voor het bepalen van het specifieke stress niveau, want `stress_level` van `data1` is niet sterk verwijzen naar het niveau. We gaan de `Caffeine_Intake_mg` van `data2` koppelen met `Caffeine_mg` van `data1` omdat ze mogelijk hetzelfde waarden hebben. 
+Met deze twee datasets kunnen we `data1` gebruiken als "main data" en `data2` gaan we gebruiken als koppeling voor het bepalen van het specifieke stressniveau, want `stress_level` van `data1` verwijst niet sterk naar het niveau. We gaan de `Caffeine_Intake_mg` van `data2` koppelen met `Caffeine_mg` van `data1` omdat ze mogelijk dezelfde waarden hebben. 
 
-We gaan even kijken hoeveel unieke gegevens er zijn van de twee caffeine gehalten van elke datasets. Het is nodig om te bepalen hoeveel gegevens we met de twee datasets makkelijk kunnen matchen.
+We gaan even kijken hoeveel unieke waarden er zijn van de twee caffeine-gehalten van elke dataset. Het is nodig om te bepalen hoeveel gegevens we met de twee datasets makkelijk kunnen matchen.
 
 ```{r, eval=FALSE}
 caffeine1 <- data1$Caffeine_mg
@@ -181,8 +181,44 @@ FALSE  TRUE
    12    88 
 ```
 
-Hier kunnen we waarnemen dat er in `data1` 4277 gegevens en in `data2` 98 gegevens dat anders van elkaar zijn. 
-In totaal maar 86 match zijn van hetzelfde gegevens in de twee datasets, en er zijn 88 gegevens van `data2` dat ook in `data1` voorkomt. Het verschil in 2 gegevens is logisch, want in `data2` heb je 2 gegevens dat mogelijk hetzelfde zijn (100-98=2).
-88 overeenkommende gegevens van 100 gegevens van `data2` is het nog redelijk genoeg. We gaan die datasets gebruiken.
+Hier kunnen we waarnemen dat er in `data1` 4277 gegevens en in `data2` 98 gegevens zijn die van elkaar verschillen. 
+In totaal zijn er maar 86 matches met dezelfde gegevens in de twee datasets, en er zijn 88 gegevens uit `data2` die ook in `data1` voorkomen. Het verschil van 2 gegevens is logisch, want in `data2` heb je 2 gegevens die mogelijk hetzelfde zijn (100-98=2).
+88 overeenkomende gegevens van 100 gegevens in `data2` is nog steeds redelijk. We gaan die datasets gebruiken. Nu we weten hoeveel gegevens dezelfde waarde hebben in beide datasets, kunnen we de gegevens koppelen.
 
-(vervolg een tabel met alle 88 gegevens met alle gegevens van dataset 1)
+```{r, eval=FALSE}
+# kolom Caffeine_Intake_mg veranderen naar Caffeine_mg
+names(data2)[names(data2) == 'Caffeine_Intake_mg'] <- 'Caffeine_mg'
+
+koppel <- merge(data2, data1, by='Caffeine_mg')
+
+str(koppel)
+```
+
+Resultaat:
+```{bash}
+'data.frame':	208 obs. of  17 variables:
+ $ Caffeine_mg            : num  26.5 26.5 51.4 51.4 55.9 55.9 74.4 80.3 80.3 81 ...
+ $ Stress_Level.x         : num  5.2 5.2 5.05 5.05 4.68 4.68 3.95 5.38 5.38 4.79 ...
+ $ ID                     : int  1857 7676 2573 3503 2750 2153 8417 8814 6594 2847 ...
+ $ Age                    : int  51 26 31 35 32 35 34 43 27 27 ...
+ $ Gender                 : chr  "Female" "Male" "Other" "Male" ...
+ $ Country                : chr  "Brazil" "South Korea" "Netherlands" "UK" ...
+ $ Coffee_Intake          : num  0.3 0.3 0.5 0.5 0.6 0.6 0.8 0.8 0.8 0.9 ...
+ $ Sleep_Hours            : num  7.3 8.4 6.8 6.7 6.2 5.5 7.4 6.2 5.6 8.6 ...
+ $ Sleep_Quality          : chr  "Good" "Excellent" "Good" "Good" ...
+ $ BMI                    : num  25.4 15.9 27 28.6 17.5 21.7 23.2 21.4 21.8 25.2 ...
+ $ Heart_Rate             : int  74 64 76 71 78 69 78 63 50 60 ...
+ $ Stress_Level.y         : chr  "Low" "Low" "Low" "Low" ...
+ $ Physical_Activity_Hours: num  6.7 6.1 10.2 3.5 8.3 13.7 8.9 3.1 13.6 10.8 ...
+ $ Health_Issues          : chr  "Mild" "None" "None" "None" ...
+ $ Occupation             : chr  "Healthcare" "Office" "Healthcare" "Student" ...
+ $ Smoking                : int  0 0 0 1 0 0 0 0 0 1 ...
+ $ Alcohol_Consumption    : int  0 0 1 0 0 1 0 0 0 0 ...
+```
+
+Er staat dat die 208 gegevens hebben gepakt. Dat is anders dan de 88 gegevens die eerder werden verwacht. Dat is mogelijk doordat `merge` voor elke match een rij per combinatie maakt: sommige waarden in `data2` komen meerdere keren voor in `data1` en elk paar levert een rij op.
+_(Bv. 80 uit data2 komt in ID 1857 7676 2573 ... uit data1)_
+
+### Reflectie
+Vanaf hier moeten we kijken of het mogelijk is om een mogelijke verbinding te maken van alle `data1` gegevens gekoppeld met de `Caffeine_mg`-waarde van `data2`. We hebben verwacht dat elke waarde van `Caffeine_mg` uit `data2` gekoppeld is met specifieke gegevens uit `data1`.
+
