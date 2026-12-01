@@ -1,0 +1,45 @@
+---
+title: "EDA_koffie_stress"
+output: pdf_document
+---
+
+# Exploratory Data Analysis
+
+```{r, eval=FALSE}
+# read datas
+data1 <- read.csv('synthetic_coffee_health_10000.csv', header=TRUE)
+data2 <- read.csv('Caffeine_vs_Stress_Data (1).csv', header=TRUE)
+
+
+dim(str(data1))
+dim(str(data2))
+```
+We gaan even kijken hoeveel unieke gegevens er zijn van de twee caffeine gehalten van elke datasets. Het is nodig om te bepalen hoeveel gegevens we met de twee datasets makkelijk kunnen matchen.
+
+```{r, eval=FALSE}
+caffeine1 <- data1$Caffeine_mg
+caffeine2 <- data2$Caffeine_Intake_mg
+
+# per datasets
+length(unique(caffeine1))
+length(unique(caffeine2))
+
+# in beide datasets
+gedeeld <- intersect(caffeine1, caffeine2)
+length(gedeeld)
+
+# voor elke rij in data2, komt de waarde in data1 ook voor?
+match <- caffeine2 %in% caffeine1
+table(match)
+```
+
+Nu dat we weten hoeveel gegevens hetzelfde waarde hebben van de twee datasets, kunnen we de gegevens koppelen.
+
+```{r, eval=FALSE}
+# kolom Caffeine_Intake_mg veranderen naar Caffeine_mg
+names(data2)[names(data2) == 'Caffeine_Intake_mg'] <- 'Caffeine_mg'
+
+koppel <- merge(data2, data1, by='Caffeine_mg')
+
+str(koppel)
+```
