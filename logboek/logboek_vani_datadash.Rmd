@@ -217,8 +217,30 @@ Resultaat:
 ```
 
 Er staat dat die 208 gegevens hebben gepakt. Dat is anders dan de 88 gegevens die eerder werden verwacht. Dat is mogelijk doordat `merge` voor elke match een rij per combinatie maakt: sommige waarden in `data2` komen meerdere keren voor in `data1` en elk paar levert een rij op.
-_(Bv. 80 uit data2 komt in ID 1857 7676 2573 ... uit data1)_
+_(Bv. "80" uit `data2` komt overeen met de "ID" 1857 7676 2573 ... uit `data1`)_
 
 ### Reflectie
-Vanaf hier moeten we kijken of het mogelijk is om een mogelijke verbinding te maken van alle `data1` gegevens gekoppeld met de `Caffeine_mg`-waarde van `data2`. We hebben verwacht dat elke waarde van `Caffeine_mg` uit `data2` gekoppeld is met specifieke gegevens uit `data1`.
+Vanaf hier moeten we kijken of het mogelijk is om een mogelijke verbinding te maken van alle `data1` gegevens gekoppeld met de `Caffeine_mg`-waarde van `data2`. We hebben verwacht dat elke waarde van `Caffeine_mg` in `data2` gekoppeld is aan specifieke gegevens in `data1`.
 
+## 09-12-2026
+### Doel van de dag
+- Uitzoeken welke mogelijke verbinding je kan maken met data1 en data2
+- EDA afmaken!
+
+### Motivatie
+We moeten uiteindelijk een grafiek kunnen maken die de twee datasets kan vergelijken.
+
+### Actie
+Dus, sommige waarden in `data2` komen meerdere keren voor in `data1` en elk paar levert een rij op. Om alle waardevolle data niet te missen, is het handig om toch een overlap te tonen van welke waarden in beide datasets voorkomen. Hier is denk ik `intersect()` al genoeg. 
+
+Bijvoorbeeld:
+
+*Slapen mensen korter of slechter naarmate ze meer koffie drinken?*
+
+- Een scatterplot van x-as cafeïne inname en y-as slaapuren
+- 100%-gestapelde staafgrafieken met x-as cafeine inname en verhouding van categorieën van de slaapkwaliteit (poor/fair/good/excellent). 
+
+```{r}
+
+```
+### Reflectie
