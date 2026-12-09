@@ -43,3 +43,68 @@ koppel <- merge(data2, data1, by='Caffeine_mg')
 
 str(koppel)
 ```
+---
+
+
+# Data lezen en Visualatie maken.
+
+## 2. Structuur en kolomnamen bekijken
+
+```{r bekijken}
+str(data1)
+names(data1)
+
+str(data2)
+names(data2)
+```
+
+## 3. Datasets samenvoegen (mergen)
+
+```{r mergen}
+# Rond cafeïne af op hele getallen zodat waarden goed matchen
+data1$Caffeine_afgerond <- round(data1$Caffeine_Intake_mg)
+data2$Caffeine_afgerond <- round(data2$Caffeine_mg)
+
+# Voeg de datasets samen op de afgeronde cafeïne-waarde
+koppel <- merge(data1, data2, by = "Caffeine_afgerond")
+
+# Controleer het resultaat
+str(koppel)
+head(koppel)
+
+```
+## 4. Data opschonen en samenvatten
+
+```{r samenvatting}
+# Geef de twee Stress_Level kolommen een duidelijke naam
+names(koppel)[names(koppel) == "Stress_Level.x"] <- "Stress_Score"
+names(koppel)[names(koppel) == "Stress_Level.y"] <- "Stress_Categorie"
+
+# Bekijk de samenvattende statistieken van de gekoppelde dataset
+summary(koppel)
+```
+## 5. Verkennende Data-Analyse (Visualisaties)
+
+
+```{r eda-grafieken, fig.width=8, fig.height=5}
+# 1. Verdeling van cafeïne-inname in de gekoppelde dataset
+hist(koppel[["Caffeine_afgerond"]],
+     main = "Verdeling van Cafeïne-inname (mg)",
+     xlab = "Cafeïne (mg)",
+     ylab = "Aantal drinkers",
+     col = "blue", border = "white")
+
+# 2. Verband tussen cafeïne-inname en slaapuren
+plot(Sleep_Hours ~ Caffeine_afgerond, data = koppel,
+     main = "Cafeïne-inname vs. Slaapuren",
+     xlab = "Cafeïne (mg)",
+     ylab = "Slaapuren per nacht",
+     pch = 16, col = rgb(0, 0, 1, 0.2))
+
+# 3. Stress-score per Stress-categorie (vergelijking tussen data1 en data2)
+boxplot(Stress_Score ~ Stress_Categorie, data = koppel,
+        main = "Stress Score (data1) per Stress Categorie (data2)",
+        xlab = "Stress Categorie",
+        ylab = "Stress Score",
+        col = c("lightgreen", "yellow", "blue"))
+```
