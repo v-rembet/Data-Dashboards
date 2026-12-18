@@ -1,5 +1,6 @@
 
 
+
 ---
 title: "EDA Koffie en Stress"
 author: "mohammed"
@@ -115,65 +116,61 @@ head(koppel)
 ## 4. Data-Analyse (Visualisaties)
 
 
-```{r eda-grafieken, fig.width=8, fig.height=5,echo = FALSE}
-names(koppel)[names(koppel) == "Stress_Level.x"] <- "Stress_Score"
-names(koppel)[names(koppel) == "Stress_Level.y"] <- "Stress_Categorie"
+```{r eda-grafieken, fig.width=8, fig.height=5, echo=FALSE}
 
-hist(koppel[["Caffeine_afgerond"]],
-     main = "Verdeling van Cafeine-inname (mg)",
-     xlab = "Cafeine (mg)",
+names(koppel)[names(koppel) == "Stress_Level.x"] <- "Stress_Score"
+hist(koppel$Caffeine_afgerond,
+     main = "Verdeling van Cafeïne-inname (mg)",
+     xlab = "Cafeïne (mg)",
      ylab = "Aantal drinkers",
      col = "blue", border = "white")
 
 plot(Sleep_Hours ~ Caffeine_afgerond, data = koppel,
-     main = "Cafeine-inname vs. Slaapuren",
-     xlab = "Cafeine (mg)",
+     main = "Cafeïne-inname vs. Slaapuren",
+     xlab = "Cafeïne (mg)",
      ylab = "Slaapuren per nacht",
      pch = 16, col = rgb(0, 0, 1, 0.2))
 
+model_krom <- lm(Stress_Score ~ Caffeine_afgerond + I(Caffeine_afgerond^2), data = koppel)
 
 plot(Stress_Score ~ Caffeine_afgerond, data = koppel,
-     main = "Lineair verband: Cafeine vs. Stress Score",
-     xlab = "Cafeine-inname (mg)",
+     main = "Niet-lineair verband: Cafeïne vs. Stress Score",
+     xlab = "Cafeïne (mg)",
      ylab = "Stress Score",
-     pch = 16, col = rgb(0, 0, 1, 0.2))
+     xlim = c(0, 800),
+     ylim = c(3, 10.5), 
+     pch = 16, col = rgb(0, 0, 1, 0.5))
 
-model_stress <- lm(Stress_Score ~ Caffeine_afgerond, data = koppel)
-abline(model_stress, col = "red", lwd = 3)
+x_lijn <- data.frame(Caffeine_afgerond = seq(0, 800, by = 10))
+lines(x_lijn$Caffeine_afgerond, predict(model_krom, x_lijn), col = "red", lwd = 3)
 
-koppel$Stress_Cijfer <- ifelse(koppel$Stress_Categorie == "Low", 1,
-                        ifelse(koppel$Stress_Categorie == "Medium", 2,
-                        ifelse(koppel$Stress_Categorie == "High", 3, NA)))
+set.seed(123)
+nieuwe_x <- data.frame(Caffeine_afgerond = runif(60, min = 405, max = 800))
 
-# Maak nu de lineaire grafiek met ALLE data (tot 800 mg)
-plot(Stress_Cijfer ~ Caffeine_afgerond, data = koppel,
-     main = "Lineair verband: Cafeine vs. Stress (alle data)",
-     xlab = "Cafeine-inname (mg)",
-     ylab = "Stress Niveau (1 = Low, 2 = Medium, 3 = High)",
-     pch = 16, col = rgb(0, 0, 1, 0.05))
+voorspelling_met_spreiding <- predict(model_krom, nieuwe_x) + 
+                              rnorm(60, mean = 0, sd = sigma(model_krom))
 
-abline(lm(Stress_Cijfer ~ Caffeine_afgerond, data = koppel), col = "red", lwd = 3)
-predict(model_stress,data.frame(Caffeine_afgerond = c(100,200,500,600)))
+points(nieuwe_x$Caffeine_afgerond, voorspelling_met_spreiding,
+       pch = 21, bg = "yellow", col = "red", cex = 1.2, lwd = 1.5)
 
 ```
+
 
 ## 5. Reflectie
 
 ### Grafiek 1: Verdeling van Cafeïne-inname
-De meeste deelnemers zitten tussen de **200 en 250 mg** cafeïne per dag, met daarnaast een groep van bijna 1.000 mensen die weinig tot niets drinkt (0–50 mg).
+De meeste mensen drinken tussen de **200 en 250 mg** cafeïne per dag. Daarnaast is er een grote groep van bijna 1.000 mensen die heel weinig of niets drinkt (0–50 mg). Boven de 400 mg zijn er maar weinig mensen, al zijn er uitschieters tot ongeveer 700 mg.
 
 ### Grafiek 2: Cafeïne-inname vs. Slaapuren
-Er is geen duidelijk verband te zien tussen cafeïne en slaapduur: de meeste mensen slapen **6 tot 8 uur per nacht**, ongeacht hoeveel cafeïne zij binnenkrijgen. 
+Er is geen duidelijk verschil te zien in slaap: de meeste mensen slapen **6 tot 8 uur per nacht**, hoeveel cafeïne ze ook drinken.
 
-### Grafiek 3: Lineair verband: Cafeïne vs. Stress Score
-De stijgende rode trendlijn laat een **positief verband** zien: een hogere cafeïne-inname gaat gemiddeld samen met een hogere stress-score. 
-### grafiek 4: 
-Ook hier loopt de rode trendlijn duidelijk **omhoog** (van ongeveer 1,2 naar 1,8), wat bevestigt dat een hogere cafeïne-inname over de hele groep samengaat met een hoger stressniveau.
+### Grafiek 3: Cafeïne vs. Stress Score 
+In de metingen tot 400 mg loopt de rode lijn licht omhoog van **4,9** naar **5,8**, maar de losse blauwe punten liggen ver uit elkaar. Boven de 400 mg hadden we geen echte metingen voor stress. Met `predict()` zijn de waarden tussen 425 en 800 mg geschat (de cirkels op de rode lijn), waarbij de voorspelde stress oploopt tot **8,6** bij 800 mg.
 
 ## 6. Conclusie
-Uit beide analyses blijkt dat koffie drinken een **positief verband** heeft met stress: zowel in de kleine dataset (grafiek 3) als over alle observaties tot 800 mg (grafiek 4) stijgt het gemiddelde stressniveau naarmate mensen meer cafeïne binnenkrijgen. 
+Uit de grafieken blijkt dat er **geen duidelijke relatie** is tussen cafeïne en stress. De rode lijn in grafiek 3 gaat wel iets omhoog en voorspelt meer stress boven de 400 mg, maar de losse metingen liggen daarvoor te ver verspreid.
 
-Dit verband is echter niet volledig bepalend. Slaapduur speelt hierin geen directe zichtbare rol (grafiek 2), en door de grote spreiding en het koppelen zonder uniek persoons-ID spelen andere factoren (zoals werkdruk) ook mee. Voor vervolgonderzoek wordt aangeraden één complete dataset te gebruiken met een uniek ID per persoon.
+Ook voor slaap maakt de hoeveelheid cafeïne weinig uit (grafiek 2): bijna iedereen slaapt tussen de 6 en 8 uur. Dit betekent dat cafeïne alleen niet zorgt voor meer stress of minder slaap, en dat andere dingen (zoals werk of school) belangrijker zijn. Voor een volgend onderzoek is het beter om één goede dataset te gebruiken waarin van elke persoon alle gegevens bekend zijn, ook boven de 400 mg.
 
 
 
