@@ -1,3 +1,4 @@
+# install.packages("plotly") voor library(plotly) installatie. die moet in console 
 library(shiny)
 library(plotly)
 
