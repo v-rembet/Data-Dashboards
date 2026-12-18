@@ -1,0 +1,175 @@
+
+
+---
+title: "EDA Koffie en Stress"
+author: "mohammed"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+# Introductie     
+Voor dit project gaan we van een zelfgekozen data sets een Data Dashboard maken. Dit dashboard wordt gebruikt om inzicht te geven in de data door middel van figuren, tabellen en interactieve elementen.     
+
+**Doelen**      
+Tijdens dit project werken we aan:     
+
+* Het verwerken van de data sets  
+* Het maken van visualisaties   
+* een wireframe voor de de dashboard uitvoeren   
+* Op een interactieve manier wetenschappelijke resultaten communiceren     
+
+    
+# Onderzoek   
+We hebben twee datasets gekozen dat mogelijk met elkaar kunnen vergelijken.
+   
+## 1. Global Coffee Health Dataset   
+
+Deze dataset bevat gegevens van 10.000 mensen tussen 18 en 80 jaar uit verschillende landen. De gegevens gaan over hun koffieconsumptie, hun slaapkwaliteit en hun gezondheid.   
+
+Gegevens: 
+
+**Algemeen:**   
+
+  * Leeftijd (jaar)
+  *  Geslacht (male/female/other)
+  *  Land van herkomst
+  *  Beroep 
+  
+**Gezondheid:**    
+
+  * Aantal kopjes koffie per dag (0-10 kopjes)
+  * Geschatte cafeïne-inname per dag (mg)
+  * Geschat aantal uur slaap per nacht (3-10 uren)
+  * Slaapkwaliteit op basis van het aantal uur slaap
+  (poor/fair/good/excellent)
+  * BMI (15-40)
+  * Hartslag (50-100 bpm)
+  * Stressniveau (low/medium/high)
+  * Tijd besteed aan lichamelijke activiteit per week (0-15 uren)
+  * Gezondheidsproblemen op basis van leeftijd, BMI en slaapkwaliteit
+  (none/mild/moderate/severe)
+  * Roken (0 = nee; 1 = ja)   
+  * Alcoholconsumptie (0 = nee; 1 = ja)   
+
+## 2. Caffeine Intake and Stress Levels in Young Adults:   
+
+Deze dataset bevat gegevens van 100 jongeren over hoeveel cafeïne ze per dag binnenkrijgen en hoeveel stress ze ervaren.    
+
+Gegevens:    
+
+
+* Cafeïne-inname (mg)
+* Stressniveau (1-10: 1 = geen stress; 10 = veel stress)
+
+We willen onderzoeken of we deze gegevens goed kunnen vergelijken met de gegevens over de dagelijkse cafeïne-inname en het stressniveau uit de eerste dataset. In de eerste dataset is het stressniveau alleen in categorieën weergegeven, waardoor we niet goed kunnen afleiden hoeveel stress iemand precies ervaart. Met de tweede dataset kunnen we nauwkeuriger bekijken om hoeveel stress het gaat.   
+
+## Onderzoeksvraag    
+Wat voor invloed heeft koffie drinken op stress?
+
+### Vervolgvragen    
+
+* Hebben mensen die veel koffie drinken ook meer last van stress?
+* Slapen mensen korter of slechter naarmate ze meer koffie drinken?
+* Wat is de drempelwaarde voor cafeïne? (Vanaf welke hoeveelheid cafeïne neemt het stressniveau duidelijk toe?)
+* Verschilt de cafeïne-inname tussen landen, en hangt dat samen met het stressniveau in die landen?
+* Welke beroepsgroepen krijgen de meeste cafeïne binnen, en hebben die ook het hoogste stressniveau?
+* Is het verband tussen cafeïne en stress in alle beroepen even sterk?  
+
+## Gebruikte data   
+Global Coffee Health Dataset. (2025, August 22). https://www.kaggle.com/datasets/uom190346a/global-coffee-health-dataset
+
+figshare. (2025, June 10). Correlation Study: Caffeine intake and stress levels in young adults. Figshare. https://figshare.com/articles/dataset/Correlation_Study_Caffeine_Intake_and_Stress_Levels_in_Young_Adults/29286662?file=55281155
+
+# Data lezen en Visualatie maken.
+## 1. Datasets inlezen   
+ 
+```{r inlezen}
+data1 <- read.csv("C:/Users/moham/OneDrive/Desktop/data dashboard/Caffeine_vs_Stress_Data (1) (2).csv") 
+data2 <- read.csv("C:/Users/moham/OneDrive/Desktop/data dashboard/synthetic_coffee_health_10000.csv")
+```
+
+## 2. Structuur en kolomnamen bekijken
+
+```{r bekijken }
+str(data1)
+names(data1)
+
+str(data2)
+names(data2)
+```
+
+## 3. Datasets samenvoegen (mergen)
+
+```{r mergen }
+
+data1$Caffeine_afgerond <- round(data1$Caffeine_Intake_mg)
+data2$Caffeine_afgerond <- round(data2$Caffeine_mg)
+
+koppel <- merge(data1, data2, by = "Caffeine_afgerond", all = TRUE)
+ 
+str(koppel)
+head(koppel)
+
+```
+
+## 4. Data-Analyse (Visualisaties)
+
+
+```{r eda-grafieken, fig.width=8, fig.height=5, echo=FALSE}
+
+names(koppel)[names(koppel) == "Stress_Level.x"] <- "Stress_Score"
+hist(koppel$Caffeine_afgerond,
+     main = "Verdeling van Cafeïne-inname (mg)",
+     xlab = "Cafeïne (mg)",
+     ylab = "Aantal drinkers",
+     col = "blue", border = "white")
+
+plot(Sleep_Hours ~ Caffeine_afgerond, data = koppel,
+     main = "Cafeïne-inname vs. Slaapuren",
+     xlab = "Cafeïne (mg)",
+     ylab = "Slaapuren per nacht",
+     pch = 16, col = rgb(0, 0, 1, 0.2))
+
+model_krom <- lm(Stress_Score ~ Caffeine_afgerond + I(Caffeine_afgerond^2), data = koppel)
+
+plot(Stress_Score ~ Caffeine_afgerond, data = koppel,
+     main = "Niet-lineair verband: Cafeïne vs. Stress Score",
+     xlab = "Cafeïne (mg)",
+     ylab = "Stress Score",
+     xlim = c(0, 800),
+     ylim = c(3, 10.5), 
+     pch = 16, col = rgb(0, 0, 1, 0.5))
+
+x_lijn <- data.frame(Caffeine_afgerond = seq(0, 800, by = 10))
+lines(x_lijn$Caffeine_afgerond, predict(model_krom, x_lijn), col = "red", lwd = 3)
+
+set.seed(123)
+nieuwe_x <- data.frame(Caffeine_afgerond = runif(60, min = 405, max = 800))
+
+voorspelling_met_spreiding <- predict(model_krom, nieuwe_x) + 
+                              rnorm(60, mean = 0, sd = sigma(model_krom))
+
+points(nieuwe_x$Caffeine_afgerond, voorspelling_met_spreiding,
+       pch = 21, bg = "yellow", col = "red", cex = 1.2, lwd = 1.5)
+
+```
+
+
+## 5. Reflectie
+
+### Grafiek 1: Verdeling van Cafeïne-inname
+De meeste mensen drinken tussen de **200 en 250 mg** cafeïne per dag. Daarnaast is er een grote groep van bijna 1.000 mensen die heel weinig of niets drinkt (0–50 mg). Boven de 400 mg zijn er maar weinig mensen, al zijn er uitschieters tot ongeveer 700 mg.
+
+### Grafiek 2: Cafeïne-inname vs. Slaapuren
+Er is geen duidelijk verschil te zien in slaap: de meeste mensen slapen **6 tot 8 uur per nacht**, hoeveel cafeïne ze ook drinken.
+
+### Grafiek 3: Cafeïne vs. Stress Score 
+In de metingen tot 400 mg loopt de rode lijn licht omhoog van **4,9** naar **5,8**, maar de losse blauwe punten liggen ver uit elkaar. Boven de 400 mg hadden we geen echte metingen voor stress. Met `predict()` zijn de waarden tussen 425 en 800 mg geschat (de cirkels op de rode lijn), waarbij de voorspelde stress oploopt tot **8,6** bij 800 mg.
+
+## 6. Conclusie
+Uit de grafieken blijkt dat er **geen duidelijke relatie** is tussen cafeïne en stress. De rode lijn in grafiek 3 gaat wel iets omhoog en voorspelt meer stress boven de 400 mg, maar de losse metingen liggen daarvoor te ver verspreid.
+
+Ook voor slaap maakt de hoeveelheid cafeïne weinig uit (grafiek 2): bijna iedereen slaapt tussen de 6 en 8 uur. Dit betekent dat cafeïne alleen niet zorgt voor meer stress of minder slaap, en dat andere dingen (zoals werk of school) belangrijker zijn. Voor een volgend onderzoek is het beter om één goede dataset te gebruiken waarin van elke persoon alle gegevens bekend zijn, ook boven de 400 mg.
+
+
+
